@@ -5,8 +5,8 @@ import { AuthGuard } from './core/guards/auth.guard';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'jobs',
-    pathMatch: 'full'
+    loadChildren: () =>
+      import('./features/dashboard/dashboard.module').then(m => m.DashboardModule)
   },
 
   {
@@ -19,13 +19,6 @@ const routes: Routes = [
     path: 'jobs',
     loadChildren: () =>
       import('./features/jobs/jobs.module').then(m => m.JobsModule),
-    canActivate: [AuthGuard]
-  },
-
-  {
-    path: 'dashboard',
-    loadChildren: () =>
-      import('./features/dashboard/dashboard.module').then(m => m.DashboardModule),
     canActivate: [AuthGuard]
   },
 

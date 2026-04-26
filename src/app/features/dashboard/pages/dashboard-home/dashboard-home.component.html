@@ -1,1 +1,10 @@
-<p>dashboard-home works!</p>
+<h1>Welcome to Dashboard</h1>
+<!-- Show protected content only if logged in -->
+<div *ngIf="isLoggedIn$ | async">
+  <h2>Private Content</h2>
+  <button routerLink="/jobs">Go to Jobs</button>
+</div>
+
+
+<button routerLink="/auth/login">Login</button>
+<button routerLink="/auth/register">Register</button>

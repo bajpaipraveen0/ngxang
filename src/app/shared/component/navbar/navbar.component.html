@@ -1,1 +1,11 @@
-<p>navbar works!</p>
+<a routerLink="/">Dashboard</a>
+
+<span *ngIf="!(isLoggedIn$ | async)">
+  <a routerLink="/auth/login">Login</a>
+  <a routerLink="/auth/register">Register</a>
+</span>
+
+<span *ngIf="isLoggedIn$ | async">
+  <a routerLink="/jobs">Jobs</a>
+  <button (click)="logout()">Logout</button>
+</span>
